@@ -8,6 +8,8 @@
 
 `xattrs` is eXtensible toolkits of your `attrs` and `dataclasses` types with sensible default behaviors.
 
+Use `from xattrs import attrs` for the [modern attrs API](https://www.attrs.org/en/stable/api.html). The [xattrs API reference](docs/api/index.md) describes the compatibility and serialization extensions.
+
 **Table of Contents**
 
 - [Motivation](#motivation)

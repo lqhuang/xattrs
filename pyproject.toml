@@ -27,7 +27,13 @@ classifiers = [
   "Operating System :: POSIX",
   "Typing :: Typed",
 ]
-dependencies = ["attrs", "typing_extensions", "datetype"]
+dependencies = [
+  "attrs>=26.1.0",
+  "typing_extensions",
+  "datetype",
+  "optree>=0.13",
+  "exceptiongroup; python_version < '3.11'",
+]
 
 [project.optional-dependencies]
 yaml = ["ruamel-yaml>=0.18.1"]
@@ -37,16 +43,17 @@ msgpack = ["msgspec"]
 all = ["xattrs[toml]", "xattrs[yaml]", "xattrs[ujson]", "xattrs[msgpack]"]
 
 [dependency-groups]
-linter = ['mypy', 'ruff']
+linter = ['mypy', 'pyrefly', 'ruff']
 test = [
+  "attrs==26.1.0",                                            # Match the upstream tests, including their private fixtures.
+  "cloudpickle; platform_python_implementation == 'CPython'",
   "hypothesis",
   "pympler",
   "pytest",
   "pytest-cov",
-  'mypy',
-  'pytest-mypy-plugins',
   "coverage[toml]",
 ]
+test-typing = ["pytest-mypy-plugins>=4.1", "ty", "pyright"]
 docs = [
   "towncrier",
   "furo",
@@ -63,8 +70,9 @@ dev = [
   "pre-commit",
   "pip",
   { include-group = "linter" },
-  { include-group = "test" },
   { include-group = "docs" },
+  { include-group = "test" },
+  { include-group = "test-typing" },
 ]
 
 [project.urls]
@@ -98,6 +106,7 @@ toplevel = ["xattrs"]
 [tool.mypy]
 ## doc: https://mypy.readthedocs.io/en/stable/config_file.html
 strict = true
+plugins = ["xattrs.mypy_plugin"]
 
 ## Untyped definitions and calls
 check_untyped_defs = true

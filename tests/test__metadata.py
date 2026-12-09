@@ -10,10 +10,25 @@ from attr import field as attrs_filed
 from attrs import define
 from attrs import field as attrs_field
 
+import xattrs
 from xattrs._metadata import _gen_field_filter, _gen_field_key_serializer, _Metadata
 from xattrs._uni import _fields
 from xattrs.converters import to_camel, to_const, to_kebab
 from xattrs.filters import exclude_if_default, exclude_if_false, keep_include
+
+
+def test_mixed_attrs_fields_keep_metadata_and_converters():
+    @define
+    class Base:
+        quantity: int = xattrs.field(converter=[int, lambda n: n * 2]) | _Metadata(
+            name="units"
+        )
+
+    @xattrs.define
+    class Order(Base):
+        price: int = attrs_field(converter=int)
+
+    assert xattrs.asdict(Order("3", "17")) == {"units": 6, "price": 17}
 
 
 @pytest.fixture(scope="class")
